@@ -96,3 +96,40 @@ Of 17 open RFIs, **13 are past due** as of October 30, 2026. **12 of the 13 sit 
 5. Extra check: `=SUMIFS(M:M,C:C,"Structural",J:J,"Closed")` → 181 and `=COUNTIFS(C:C,"Structural",J:J,"Closed")` → 35. 181 / 35 = 5.17.
 
 The script prints the same 35 RFIs, 181 total days, 5.17 average at the end of its run.
+
+## 4. My question: which RFIs do we push at this week's OAC meeting, and whose court is the ball in?
+
+**Why it matters:** an unanswered RFI is a crew that cannot finish an area. On a medical office building, most of the open questions are MEP, and MEP rough-in gets buried behind drywall and ceilings. A PM needs a one-page list, oldest first, that names who owes each answer, so the meeting talks about the five things that matter instead of re-reading the whole log.
+
+**Prompt I used:**
+
+> I'm the PM and I want a handout for this week's OAC meeting. Using rfi_log.csv and the same rules as before (calendar days, leave Void out, as-of date 2026-10-30 from README.md), make an Excel file of every open RFI that is past due, oldest first, with who the ball is in court with, days past due, days open, and cost impact, plus an empty column for meeting notes. Add a sheet for open RFIs due in the next 7 days and a sheet that totals past-due RFIs by who owes the answer. Save it as outputs/OAC_Past_Due_RFIs.xlsx, make a chart of the past-due RFIs saved in outputs/, add a section to REPORT.md with the answer, and tell me how I can check one of the numbers myself in Excel.
+
+**Script:** `oac_past_due_list.py` → [`outputs/OAC_Past_Due_RFIs.xlsx`](outputs/OAC_Past_Due_RFIs.xlsx) (sheets: Past Due, Due Next 7 Days, Ball in Court, Notes) and the chart below.
+
+![Past-due RFIs, oldest first](outputs/past_due_by_assignee.png)
+
+**Answer:**
+
+| | RFIs |
+|---|---|
+| Open RFIs | 17 |
+| Past due | 13 |
+| Due in the next 7 days (by 11/06/2026) | 4 |
+
+| Ball in court | Past-due RFIs | Oldest (days past due) | Avg days past due | Cost impact Yes or TBD |
+|---|---|---|---|---|
+| MEP Engineer | **12** | 211 | 118.6 | 7 |
+| Architect | 1 | 1 | 1.0 | 1 |
+
+- **16 of the 17 open RFIs are with the MEP Engineer**, including all 4 that come due next week (two sprinkler questions, a medical gas outlet count, and a Level 4 condensate drain). The problem is not "RFIs" in general; it is one reviewer.
+- Nine past-due RFIs are more than 100 days late. On a real job these have probably been worked around in the field already, which is its own risk: work may have been installed on a guess that the eventual answer does not match.
+- **The same question keeps coming back room by room.** "Receptacle heights in Exam ___" is on the list three times (RFI-224, 233, 243) and "RTU curb dimension mismatch" twice (RFI-093, 176). Asking the MEP Engineer for one global answer (a typical exam room receptacle height, one RTU curb detail) would close several at once and stop new ones.
+- Suggested OAC ask: the MEP Engineer commits to dates on the 9 RFIs over 100 days late, and gives one blanket answer for the receptacle-height series.
+
+**How to check it by hand (RFI-079, 211 days past due):**
+
+1. Open `rfi_log.csv` in Excel and filter column J (status) to **Open**: 17 rows.
+2. In an empty column next to them type `=DATE(2026,10,30)-H2` (H is `date_required`) and fill down; format as Number.
+3. RFI-079 is due 4/2/2026, so 10/30/2026 − 4/2/2026 = **211** days. Any row with a positive number is past due: you should count **13**.
+4. Filter column G (`assigned_to`) to **MEP Engineer** while still filtered to Open: you should see **16** rows.
