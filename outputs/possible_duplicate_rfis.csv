@@ -1,0 +1,16 @@
+subject,first_rfi,first_submitted,first_by,first_status,second_rfi,second_submitted,second_by,second_status,days_apart,same_submitter,first_answered_before_second
+Ceiling height conflict in Room 215,RFI-189,2026-08-10,General Contractor (self-perform),Closed,RFI-199,2026-08-19,General Contractor (self-perform),Closed,9,True,True
+Fire riser room clearance,RFI-104,2026-04-29,Sentinel Fire Protection,Closed,RFI-110,2026-05-04,Sentinel Fire Protection,Closed,5,True,False
+Fire riser room clearance,RFI-110,2026-05-04,Sentinel Fire Protection,Closed,RFI-118,2026-05-11,Sentinel Fire Protection,Closed,7,True,False
+Fire riser room clearance,RFI-118,2026-05-11,Sentinel Fire Protection,Closed,RFI-124,2026-05-13,Sentinel Fire Protection,Open,2,True,False
+Low voltage rough-in for Nurse Station Level 2,RFI-105,2026-04-30,BrightLine Electric,Closed,RFI-113,2026-05-04,BrightLine Electric,Closed,4,True,False
+Retention basin bottom elevation,RFI-066,2026-03-10,Granite Civil Contractors,Closed,RFI-072,2026-03-17,Granite Civil Contractors,Closed,7,True,True
+Roof parapet flashing detail,RFI-117,2026-05-07,General Contractor (self-perform),Closed,RFI-125,2026-05-13,Keystone Drywall & Framing,Closed,6,False,True
+Roof parapet flashing detail,RFI-188,2026-08-07,Desert Finish Interiors,Closed,RFI-190,2026-08-10,General Contractor (self-perform),Closed,3,False,False
+Roof parapet flashing detail,RFI-190,2026-08-10,General Contractor (self-perform),Closed,RFI-206,2026-08-24,Vantage Glass & Glazing,Void,14,False,True
+Roof screen post connection,RFI-046,2026-02-06,Redstone Concrete,Closed,RFI-051,2026-02-17,Redstone Concrete,Closed,11,True,True
+Slab on grade joint layout,RFI-007,2025-12-01,Redstone Concrete,Closed,RFI-008,2025-12-01,Apex Steel Erectors,Closed,0,False,False
+Slab on grade joint layout,RFI-008,2025-12-01,Apex Steel Erectors,Closed,RFI-012,2025-12-08,Apex Steel Erectors,Closed,7,True,True
+Slab on grade joint layout,RFI-044,2026-02-04,Apex Steel Erectors,Void,RFI-047,2026-02-09,Apex Steel Erectors,Closed,5,True,False
+Water service tie-in location,RFI-019,2025-12-25,Granite Civil Contractors,Closed,RFI-022,2025-12-30,Granite Civil Contractors,Closed,5,True,False
+Water service tie-in location,RFI-034,2026-01-20,Granite Civil Contractors,Closed,RFI-035,2026-01-20,Granite Civil Contractors,Closed,0,True,False
